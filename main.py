@@ -5,6 +5,7 @@ from bar_chart import create_bar_chart
 from box_plot import create_box_plot
 from hist_chart import create_hist_plot
 from line_plot import create_line_chart
+from scatter_plot import create_scatter_plot
 
 def select_chart_type():
     '''Prompt user to select chart type.'''
@@ -14,14 +15,14 @@ def select_chart_type():
     print("3. Box Plot")
     print("4. Histogram")
     print("5. Line Chart")
-
+    print("6. Scatter Plot")
     while True:
         try:
-            choice = int(input("\nSelect chart type (1, 2, 3, 4 or 5): "))
-            if 1 <= choice <= 5:
+            choice = int(input("\nSelect chart type (1, 2, 3, 4 , 5 or 6): "))
+            if 1 <= choice <= 6:
                 return choice
         except ValueError:
-            print("Invalid input. Please enter 1, 2, 3, 4 or 5.")
+            print("Invalid input. Please enter 1, 2, 3, 4 ,5 or 6.")
 
 def main():
 
@@ -63,6 +64,10 @@ def main():
         elif chart_type == 5:
             custom_title = input("Enter chart title (or press Enter to use default): ").strip()
             success = create_line_chart(rows, category_col, value_col, file_name, custom_title or None)
+
+        elif chart_type == 6:
+            custom_title = input("Enter chart title (or press Enter to use default): ").strip()
+            success = create_scatter_plot(rows, category_col, value_col, file_name, custom_title=None)
 
         if not success:
             print("Chart creation failed. Please try again.")
