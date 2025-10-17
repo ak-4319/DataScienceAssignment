@@ -37,9 +37,23 @@ def read_csv_file(filename):
 def display_preview(rows):
     '''Display a preview of the CSV data.'''
     # Define variables outside the if block so they're always available
+    
     header = rows[0]
     row_count = len(rows) - 1
     
+    # Optional row limit
+    try:
+        max_rows_input = input("Enter the maximum number of rows to use (or press Enter to use all): ").strip()
+        if max_rows_input:
+            max_rows = int(max_rows_input)
+            if max_rows < 1:
+                print("Row limit must be at least 1. Using all rows.")
+            else:
+                rows = [rows[0]] + rows[1:min(len(rows), max_rows + 1)]
+                row_count = len(rows) - 1
+    except ValueError:
+        print("Invalid number. Using all rows.")
+
     preview_choice = input("Do you want to see a preview of the data? (yes/no): ").strip().lower()
     
     if preview_choice == 'yes':
@@ -52,7 +66,11 @@ def display_preview(rows):
             first_row = rows[1]
             print("First row of data:")
             print(first_row)
+    elif preview_choice == 'no':
+        print("Skipping data preview as requested.")
+    else:
+        print("Unrecognized input. Skipping preview by default.")
     
     print(f"Total: {row_count} rows, {len(header)} columns loaded.")
 
-    return header
+    return header, rows
